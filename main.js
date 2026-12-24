@@ -1,6 +1,6 @@
 
 async function getMessage() {
-    const url = "https://sparkling-dedication-production-636d40b2.up.railway.app/fetch/";
+    const url = "https://icode-server.onrender.com/fetch/";
     try {
         const response = await fetch(url);
         if (!response.ok) {
@@ -25,7 +25,7 @@ async function getMessage() {
 
 function sendJSON() {
     var message = document.getElementById("msgbox").value
-    fetch('http://172.16.11.161:8080/send/', {
+    fetch("icode-server.onrender.com/send/", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
