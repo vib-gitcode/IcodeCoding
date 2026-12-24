@@ -25,7 +25,7 @@ async function getMessage() {
 
 function sendJSON() {
     var message = document.getElementById("msgbox").value
-    fetch("icode-server.onrender.com/send/", {
+    fetch('https://icode-server.onrender.com/send/', {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
