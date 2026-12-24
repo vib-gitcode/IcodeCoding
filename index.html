@@ -19,7 +19,7 @@
 </body>
 <script>
 async function getMessage() {
-    const url = "icode-server-f4y2-aqez3oep6-vib-gitcode.vercel.app/fetch";
+    const url = "https://icode-server.onrender.com/fetch";
     try {
         const response = await fetch(url);
         if (!response.ok) {
@@ -44,7 +44,7 @@ async function getMessage() {
 
 function sendJSON() {
     var message = document.getElementById("msgbox").value
-    fetch('http://172.16.11.161:8080/send/', {
+    fetch('https://icode-server.onrender.com/send', {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
