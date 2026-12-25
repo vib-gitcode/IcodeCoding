@@ -16,7 +16,7 @@
     
 
     <div id="postArea"></div>
-</body>
+</body >
 <script>
 async function getMessage() {
     const url = "https://icode-server.onrender.com/fetch";
@@ -62,15 +62,21 @@ function sendJSON() {
 }
 
 setInterval(getMessage, 1000)
-    
- 
-function ask(question, correct){;
+    window.onload = function() {
+  pswrd();
+};
+    function pswrd(){
+    function ask(question, correct){;
  var answer=prompt(question);
  if(answer==correct) alert("correct!");
  else reload();
 
 } 
 
-ask("what is the password", "Stinson.1")
+ask("what is the password", "Stinson.1")};
+
+    
+ 
+
   </script>
 </html>
