@@ -62,15 +62,18 @@ function sendJSON() {
 }
 
 setInterval(getMessage, 1000)
-    
- 
+    window.onload = function() {
+  pswrd();
+};
+
+function pswrd(){ 
 function ask(question, correct){;
  var answer=prompt(question);
  if(answer==correct) alert("correct!");
- else reload();
+ else window.location.reload();
 
 } 
 
-ask("what is the password", "Stinson.1")
+ask("what is the password", "Stinson.1")}
   </script>
 </html>
