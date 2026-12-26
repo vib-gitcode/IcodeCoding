@@ -4,9 +4,14 @@ p
     outline: solid rgb(0, 66, 128) 4px;
     border-radius: 100px;
 }
-#navbar
+.navbar
 {
     padding: 1cm;
     outline: solid rgb(0, 66, 128) 1cm;
     border-radius: 100px;
+    display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: bottom;     /* vertical center */
+    
 }
+
