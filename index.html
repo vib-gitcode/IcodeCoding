@@ -45,9 +45,9 @@ async function getMessage() {
 
         document.getElementById("postArea").innerHTML = "";
 
+        // DO NOT add timestamps here — messages already contain timestamps
         myarray.forEach(element => {
-            const time = getFormattedTime();
-            document.getElementById("postArea").innerHTML += `<p>[${time}] ${element}</p>`;
+            document.getElementById("postArea").innerHTML += `<p>${element}</p>`;
         });
 
     } catch (error) {
