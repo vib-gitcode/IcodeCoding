@@ -6,7 +6,7 @@ p
 }
 #navbar
 {
-    position: fixed;
-    size: 1cm;
-    align: center;
+    padding: 1cm;
+    outline: solid rgb(0, 66, 128) 4px;
+    border-radius: 100px;
 }
