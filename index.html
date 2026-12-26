@@ -9,13 +9,12 @@
 </head>
 
 <body style="background-color: #a0ffdf;">
-    <div id="navbar">
-        <input id="msgbox" type="text" name="message">
-        <input  onclick="sendJSON()" type="submit" id="">
+    <div id="navbar" class="form-row">
+        <input id="msgbox" type="text" name="message" placeholder="Your name - your message">
+        <input  onclick="sendJSON()" type="submit" id="" value="send">
         </div>
     
 
-    <div id="postArea"></div>
 </body>
 <script>
 async function getMessage() {
