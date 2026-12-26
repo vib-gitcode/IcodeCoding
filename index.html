@@ -11,38 +11,54 @@
 <body style="background-color: #a0ffdf;">
     <div id="navbar" class="form-row">
         <input id="msgbox" type="text" name="message">
-        <input  onclick="sendJSON()" type="submit" id="">
-        </div>
+        <input onclick="sendJSON()" type="submit">
+    </div>
+
     <div id="postArea"></div>
 
 </body>
+
 <script>
+// Format timestamps like: "Dec 26, 3:41 PM"
+function getFormattedTime() {
+    return new Date().toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+    });
+}
+
 async function getMessage() {
     const url = "https://icode-server.onrender.com/fetch";
+
     try {
         const response = await fetch(url);
         if (!response.ok) {
-            throw new Error('Response status: ${response.status}');
-        } const result = await response.json();
-        var md = result.message
-        var myarray = md.split("<br>")
-        document.getElementById("postArea").innerHTML = ""
+            throw new Error(`Response status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        var md = result.message;
+        var myarray = md.split("<br>");
+
+        document.getElementById("postArea").innerHTML = "";
+
         myarray.forEach(element => {
-            document.getElementById("postArea").innerHTML += "<p>" + element + "</p>"
-        })
+            const time = getFormattedTime();
+            document.getElementById("postArea").innerHTML += `<p>[${time}] ${element}</p>`;
+        });
 
-    }
-
-    catch (error) {
+    } catch (error) {
         console.error(error.message);
     }
-
 }
 
-
-
 function sendJSON() {
-    var message = document.getElementById("msgbox").value
+    var message = document.getElementById("msgbox").value;
+    const time = getFormattedTime();
+
     fetch('https://icode-server.onrender.com/send', {
         method: "POST",
         headers: {
@@ -51,28 +67,26 @@ function sendJSON() {
 
         body: JSON.stringify({
             "Title": "string",
-            "Message": message
-
-
+            "Message": `[${time}] ${message}`
         })
-    })
-
-
+    });
 }
 
-setInterval(getMessage, 1000)
-    window.onload = function() {
-  pswrd();
+setInterval(getMessage, 1000);
+
+window.onload = function() {
+    pswrd();
 };
 
-function pswrd(){ 
-function ask(question, correct){;
- var answer=prompt(question);
- if(answer==correct);
- else window.location.reload();
+function pswrd() {
+    function ask(question, correct) {
+        var answer = prompt(question);
+        if (answer == correct) return;
+        else window.location.reload();
+    }
 
-} 
+    ask("what is the password", "Stinson.1");
+}
+</script>
 
-ask("what is the password", "Stinson.1")}
-  </script>
 </html>
