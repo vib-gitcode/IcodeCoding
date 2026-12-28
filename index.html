@@ -20,16 +20,7 @@
 </body>
 
 <script>
-// Format timestamps like: "Dec 26, 3:41 PM"
-function getFormattedTime() {
-    return new Date().toLocaleString("en-US", {
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true
-    });
-}
+
 
 async function getMessage() {
     const url = "https://icode-server.onrender.com/fetch";
@@ -46,15 +37,7 @@ async function getMessage() {
 
         document.getElementById("postArea").innerHTML = "";
 
-        // Messages already contain timestamps
-        myarray.forEach(element => {
-            document.getElementById("postArea").innerHTML += `
-                <div style="margin-bottom: 10px;">
-                    <sup style="font-size: 12px; color: #555;">${element.split(" ")[0]} ${element.split(" ")[1]} ${element.split(" ")[2]}</sup>
-                    <p style="margin-top: 2px;">${element.substring(element.indexOf(" ") + 1)}</p>
-                </div>
-            `;
-        });
+     
 
     } catch (error) {
         console.error(error.message);
@@ -73,7 +56,7 @@ function sendJSON() {
 
         body: JSON.stringify({
             "Title": "string",
-            "Message": `${time} ${message}`   // timestamp first, no brackets
+            "Message": {message}  
         })
     });
 }
