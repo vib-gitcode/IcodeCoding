@@ -20,8 +20,6 @@
 </body>
 
 <script>
-
-
 async function getMessage() {
     const url = "https://icode-server.onrender.com/fetch";
 
@@ -37,8 +35,13 @@ async function getMessage() {
 
         document.getElementById("postArea").innerHTML = "";
 
-     
-
+        myarray.forEach(element => {
+            document.getElementById("postArea").innerHTML += `
+                <div style="margin-bottom: 10px;">
+                    <p style="margin-top: 2px;">${element}</p>
+                </div>
+            `;
+        });
     } catch (error) {
         console.error(error.message);
     }
@@ -46,7 +49,6 @@ async function getMessage() {
 
 function sendJSON() {
     var message = document.getElementById("msgbox").value;
-    const time = getFormattedTime();
 
     fetch('https://icode-server.onrender.com/send', {
         method: "POST",
@@ -56,7 +58,7 @@ function sendJSON() {
 
         body: JSON.stringify({
             "Title": "string",
-            "Message": {message}  
+            "Message": message
         })
     });
 }
