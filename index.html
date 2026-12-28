@@ -1,83 +1,199 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
+ 
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Kids' Chat Room</title>
+
     <link rel="stylesheet" href="messagestyles.css">
+
 </head>
 
+ 
+
 <body style="background-color: #a0ffdf;">
+
     <a href="https://github.com/vib-gitcode/IcodeCoding/blob/main/README.md">Version Notes</a>
+
     <div id="navbar" class="form-row">
+
         <input id="msgbox" type="text" name="message">
+
         <input onclick="sendJSON()" type="submit" value="Send">
+
     </div>
+
+ 
 
     <div id="postArea"></div>
 
+ 
+
 </body>
 
+ 
+
 <script>
+
+// Format timestamps like: "Dec 26, 3:41 PM"
+
+function getFormattedTime() {
+
+    return new Date().toLocaleString("en-US", {
+
+        month: "short",
+
+        day: "numeric",
+
+        hour: "numeric",
+
+        minute: "2-digit",
+
+        hour12: true
+
+    });
+
+}
+
+ 
+
 async function getMessage() {
+
     const url = "https://icode-server.onrender.com/fetch";
 
+ 
+
     try {
+
         const response = await fetch(url);
+
         if (!response.ok) {
+
             throw new Error(`Response status: ${response.status}`);
+
         }
 
+ 
+
         const result = await response.json();
+
         var md = result.message;
+
         var myarray = md.split("<br>");
+
+ 
 
         document.getElementById("postArea").innerHTML = "";
 
+ 
+
+        // Messages already contain timestamps
+
         myarray.forEach(element => {
+
             document.getElementById("postArea").innerHTML += `
+
                 <div style="margin-bottom: 10px;">
-                    <p style="margin-top: 2px;">${element}</p>
+
+                    <sup style="font-size: 12px; color: #555;">${element.split(" ")[0]} ${element.split(" ")[1]} ${element.split(" ")[2]}</sup>
+
+                    <p style="margin-top: 2px;">${element.substring(element.indexOf(" ") + 1)}</p>
+
                 </div>
+
             `;
+
         });
+
+ 
+
     } catch (error) {
+
         console.error(error.message);
+
     }
+
 }
+
+ 
 
 function sendJSON() {
+
     var message = document.getElementById("msgbox").value;
 
+    const time = getFormattedTime();
+
+ 
+
     fetch('https://icode-server.onrender.com/send', {
+
         method: "POST",
+
         headers: {
+
             "Content-Type": "application/json",
+
         },
 
+ 
+
         body: JSON.stringify({
+
             "Title": "string",
-            "Message": message
+
+            "Message": `${time} ${message}`   // timestamp first, no brackets
+
         })
+
     });
+
 }
+
+ 
 
 setInterval(getMessage, 1000);
 
+ 
+
 window.onload = function() {
+
     pswrd();
+
 };
 
+ 
+
 function pswrd() {
+
     function ask(question, correct) {
+
         var answer = prompt(question);
+
         if (answer == correct) return;
+
         else window.location.reload();
+
     }
 
+ 
+
     ask("what is the password", "Stinson.1");
+
 }
+
 </script>
 
+ 
+
 </html>
+
+
+
+
