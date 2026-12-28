@@ -46,10 +46,12 @@ async function getMessage() {
 
         document.getElementById("postArea").innerHTML = "";
 
+        // Messages already contain timestamps
         myarray.forEach(element => {
             document.getElementById("postArea").innerHTML += `
                 <div style="margin-bottom: 10px;">
-                    <p style="margin-top: 2px;">${element}</p>
+                    <sup style="font-size: 12px; color: #555;">${element.split(" ")[0]} ${element.split(" ")[1]} ${element.split(" ")[2]}</sup>
+                    <p style="margin-top: 2px;">${element.substring(element.indexOf(" ") + 1)}</p>
                 </div>
             `;
         });
