@@ -41,6 +41,15 @@
  
 
 <script>
+  
+ document.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      if (typeof sendJSON === "function") {
+        event.preventDefault();
+        sendJSON();
+      }
+    }
+  });
 
 // Format timestamps like: "Dec 26, 3:41 PM"
 
